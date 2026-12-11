@@ -9,7 +9,7 @@
         "Order": 1
       },
       {
-        "RawFilePath": "https://raw.githubusercontent.com/CloudLabs-MOC/AZ500-AzureSecurityTechnologies/lab-wise-modules/Instructions/Labs/guidedlab_LAB_09_ConfiguringandSecuringACRandAKS.md",
+        "RawFilePath": "https://raw.githubusercontent.com/CloudLabs-MOC/AZ500-AzureSecurityTechnologies/guided-labs/Instructions/Labs/guidedlab_LAB_09_ConfiguringandSecuringACRandAKS.md",
         "Order": 2
       }
     ]
