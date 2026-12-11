@@ -64,3 +64,17 @@ Files:
 - **Leftover placeholders.** Task 4 step 3 still uses the `<contosotradersacr$deploymentid>` placeholder wording.
 - **Getting-started page.** `getting-started-m2.md` still says "Architechture" and "learn Azure Security Technologies".
 - **masterdoc2.json pointers.** The live `masterdoc2.json` (`lab-wise-modules`) points at `lab-wise-modules/.../guidedlab_LAB_09...md`. Repoint it to `guided-labs` once this branch is merged upstream.
+
+## Follow-up fixes (same day)
+
+- **Task 4, step 3:** replaced the leftover `<$RESOURCE_GROUP_NAME>`, `<$subscriptionId>` and `<contosotradersacr$deploymentid>` placeholders with `$RG_AKS`, `<SUBSCRIPTION_ID>` and `<ACR_NAME>`. The Note now says which two values to replace and injects the subscription ID.
+- **Task 5, step 2:** both YAML files now use one path, `C:\AllFiles\AZ500-AzureSecurityTechnologies-lab-files\Allfiles\Labs\09\`. The VM template must place both files there.
+- **Task 5, `echo $ACRNAME`:** added a Note telling learners to re-run the `ACRNAME=...` line if the output is empty after a Cloud Shell reconnect.
+- **`getting-started-m2.md`:**
+  - Fixed "Architechture" and "learn Azure Security Technologies".
+  - The tab is called **Environment**, not "Environment Details".
+  - The split-window step now uses the new **Layout** menu → **Guide in a new window**.
+  - Resources step now has (1) and (2) markers.
+  - New screenshots `acraks-gs_env`, `acraks-gs_layout`, `acraks-gs_res`, `acraks-gs_zoom` and `acraks-gs_next`. They use new names so the shared images in `LabIntroV2.md` stay untouched.
+- **Not retaken:** `SSG`, `Getting` and `m36-gt-lab-gs-g8` to `g10`, because the lab VM's web console didn't display properly during this session.
+- **`masterdoc2.json`:** repointed on `lab-wise-modules` in a separate pull request.
