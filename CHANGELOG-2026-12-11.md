@@ -37,6 +37,6 @@ All live captures from the lab instance in Chrome (incognito) at 100% zoom, nati
 
 ## Found but not changed
 
-- `aks-output1.png` (store app in the browser) not yet recaptured: the incognito browser could not open the `http://` external IP during the walkthrough (the app returned HTTP 200 from Cloud Shell). Existing image kept.
+- `aks-output1.png` recaptured after the HTTP page loaded in the incognito window (store app is now titled "Contoso Pet Store").
 - The manifest still uses `rabbitmq:3.10-management-alpine`; it works, but is older than the current AKS quickstart manifest.
 - Platform side: no template or validation changes are needed. Alternatively, the lab policy could allow the alert rule resource types instead of the new Monitoring step.
