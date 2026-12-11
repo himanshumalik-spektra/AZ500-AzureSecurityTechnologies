@@ -430,7 +430,7 @@ configmap/rabbitmq-enabled-plugins created
 
 ### Exercise 4: Test the application
 
-In this exercise, we test the deployed AKS application by ensuring it is running properly. First, we check the status of the pods to confirm they are running. Next, we monitor the service to get the public IP address of the storefront application. Once the public IP is available, we open a web browser to this IP address to access and view the Azure Store app in action. When the application runs, a Kubernetes service exposes the application's front end to the internet. This process can take a few minutes to complete.
+In this exercise, we test the deployed AKS application by ensuring it is running properly. First, we check the status of the pods to confirm they are running. Next, we monitor the service to get the public IP address of the storefront application. Once the public IP is available, we open a web browser to this IP address to access and view the store app in action. When the application runs, a Kubernetes service exposes the application's front end to the internet. This process can take a few minutes to complete.
 
 1. Check the status of the deployed pods using the `kubectl get pods` command. Make sure all pods are `Running` before proceeding.
 
@@ -464,7 +464,7 @@ In this exercise, we test the deployed AKS application by ensuring it is running
     store-front   LoadBalancer   10.0.100.10   20.62.159.19   80:30025/TCP   4h5m
     ```
 
-1. Open a web browser to the external IP address of your service to see the Azure Store app in action.
+1. Open a web browser to the external IP address of your service to see the store app (**Contoso Pet Store**) in action.
 
       ![Screenshot of the AKS Store application running in a browser](../images/aks-output1.png)
       
