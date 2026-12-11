@@ -259,15 +259,15 @@ In this task, you will grant an Azure Kubernetes Service (AKS) cluster the neces
     az role assignment create --assignee $AKS_MANAGED_ID --role "Contributor" --scope $AKS_VNET_ID
     ```
 
-1. In the Bash session within the Cloud Shell pane, run the following to which allows the AKS cluster to pull container images from the specified ACR.
+1. In the Bash session within the Cloud Shell pane, run the following command, which allows the AKS cluster to pull container images from the specified ACR by using its full resource ID.
 
    ```sh
-   az aks update -n $AKS_CLUSTER_NAME -g <$RESOURCE_GROUP_NAME> --attach-acr /subscriptions/<$subscriptionId>/resourceGroups/<$RESOURCE_GROUP_NAME>/providers/Microsoft.ContainerRegistry/registries/<contosotradersacr$deploymentid>
+   az aks update -n $AKS_CLUSTER_NAME -g $RG_AKS --attach-acr /subscriptions/<SUBSCRIPTION_ID>/resourceGroups/$RG_AKS/providers/Microsoft.ContainerRegistry/registries/<ACR_NAME>
    ```
 
     ![](../images/cdn-nat-lab2-e21-g25.png)
 
-    >**Note**: Kindly replace the Resource group <$RESOURCE_GROUP_NAME> with **$RG_AKS**, <$subscriptionId> with **<inject key="SubscriptionID" enableCopy="false"/>** and <contosotradersacr$deploymentid> with **ACR Name** which you recorded earlier.
+    >**Note**: Before you run the command, replace `<SUBSCRIPTION_ID>` with **<inject key="SubscriptionID" enableCopy="true"/>** and `<ACR_NAME>` with the ACR name that you recorded in Task 1. It may take a few minutes for this command to complete.
 
 ### Task 5: Deploy an external service to AKS
 
@@ -277,7 +277,7 @@ In this task, you'll deploy an external service to your Azure Kubernetes Service
 
     ![](../images/cdn-nat-lab2-e21-g26.png)
 
-1. Navigate to the lab files location, select **C:\AllFiles\AZ500-AzureSecurityTechnologies-lab-files\Allfiles\Labs\09\nginxexternal.yaml**, click **Open**, then select **C:\AllFiles\AZ500-AzureSecurityTechnologies-prod\Allfiles\Labs\09\nginxinternal.yaml** and click **Open**.
+1. Navigate to the lab files location, select **C:\AllFiles\AZ500-AzureSecurityTechnologies-lab-files\Allfiles\Labs\09\nginxexternal.yaml**, click **Open**, then select **C:\AllFiles\AZ500-AzureSecurityTechnologies-lab-files\Allfiles\Labs\09\nginxinternal.yaml** and click **Open**.
 
 1. Verify that **nginxexternal.yaml** and **nginxinternal.yaml** are successfully uploaded.
    
@@ -292,6 +292,8 @@ In this task, you'll deploy an external service to your Azure Kubernetes Service
     ![](../images/cdn-nat-lab2-e21-g28.png)
 
     >**Note**: Record the Azure Container Registry instance name. You will need it later in this task.
+
+    >**Note**: If the command returns an empty line (for example, because Cloud Shell disconnected and you reconnected), run `ACRNAME=$(az acr list --resource-group AZ500LAB04 --query '[].{Name:name}' --output tsv)` again and then repeat `echo $ACRNAME`.
  
 1. In the Bash session within the Cloud Shell pane, run the following to open the nginxexternal.YAML file, so you can edit its content. 
 
